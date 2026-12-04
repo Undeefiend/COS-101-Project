@@ -140,4 +140,101 @@ root.title("NAIJA TRANSLATION")
 root.geometry("450x400")
 root.resizable(False, False)
 root.configure(bg="white")
+heading = tk.Label(
+    root,
+    text="NAIJA TRANSLATION",
+    font=("Arial", 20, "bold"),
+    bg="white",
+    fg="black"
+)
+
+heading.pack(pady=25)
+
+
+language_var = tk.StringVar()
+
+language_dropdown = ttk.Combobox(
+    root,
+    textvariable=language_var,
+    values=list(NIGERIAN_DICTIONARY.keys()),
+    state="readonly",
+    font=("Arial", 12),
+    width=25
+)
+
+language_dropdown.pack(pady=15)
+
+language_dropdown.set("Select Language")
+
+
+word_label = tk.Label(
+    root,
+    text="Enter Word",
+    font=("Arial", 12),
+    bg="white",
+    fg="black"
+)
+
+word_label.pack(pady=10)
+
+word_entry = tk.Entry(
+    root,
+    font=("Arial", 14),
+    width=25,
+    justify="center",
+    bg="white",
+    fg="black"
+)
+
+word_entry.pack(pady=5)
+
+result_label = tk.Label(
+    root,
+    text="",
+    font=("Arial", 14),
+    bg="white",
+    fg="black",
+    width=35,
+    height=2,
+    relief="flat",
+    bd=0
+)
+
+result_label.pack(pady=20)
+
+
+def translate_word():
+
+    chosen_language = language_var.get()
+    chosen_word = word_entry.get()
+
+    if not chosen_language or chosen_language == "Select Language":
+        result_label.config(text="Please select a language")
+        return
+
+    if not chosen_word.strip():
+        result_label.config(text="Please enter a word")
+        return
+
+    result = translate(chosen_word, chosen_language)
+
+    result_label.config(text=result)
+
+
+
+translate_button = tk.Button(
+    root,
+    text="TRANSLATE",
+    font=("Arial", 12, "bold"),
+    command=translate_word,
+    bg="white",
+    fg="black",
+    padx=25,
+    pady=8
+)
+
+translate_button.pack(pady=5)
+
+root.mainloop()
+
 
