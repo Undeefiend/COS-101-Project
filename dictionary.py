@@ -1,8 +1,5 @@
-"""
-nigerian_dictionary.py
-A basic English Translation Dictionary for (5) Languages
-Hausa, Yoruba, Igbo, Ibibio, and Tiv (20 words each).
-"""
+import tkinter as tk
+from tkinter import ttk
 
 NIGERIAN_DICTIONARY = {
     "hausa": {
@@ -118,33 +115,29 @@ NIGERIAN_DICTIONARY = {
 }
 
 
-def translate(word: str, language: str) -> str:
-    """Translate an English word into the specified Nigerian language."""
-    lang_key = language.strip().lower()
-    word_key = word.strip().lower()
+def translate(word, language):
+
+    lang_key = language.lower().strip()
+    word_key = word.lower().strip()
 
     if lang_key not in NIGERIAN_DICTIONARY:
-        available = ", ".join(NIGERIAN_DICTIONARY.keys())
-        return f"Language '{language}' not found. Available: {available}"
+        return "Language not found."
 
-    translation = NIGERIAN_DICTIONARY[lang_key].get(word_key)
-    if translation:
-        return translation
-    return f"'{word}' not found in the {language.capitalize()} dictionary."
+    for english, native_word in NIGERIAN_DICTIONARY[lang_key].items():
+
+        if native_word.lower() == word_key:
+            return english
+
+    return "Word not found."
 
 
-if __name__ == "__main__":
-    print("--- Nigerian Multi-Language Dictionary ---")
-    sample_word = "water"
-    for lang in NIGERIAN_DICTIONARY:
-        print(f"{sample_word.capitalize()} in {lang.capitalize()}: {translate(sample_word, lang)}")
+root = tk.Tk()
 
-    print("\nInteractive Lookup (type 'exit' to quit):")
-    while True:
-        chosen_lang = input("\nEnter language (Hausa, Yoruba, Igbo, Ibibio, Tiv): ").strip()
-        if chosen_lang.lower() == "exit":
-            break
-        chosen_word = input("Enter English word to translate: ").strip()
-        if chosen_word.lower() == "exit":
-            break
-        print("Translation:", translate(chosen_word, chosen_lang))
+root.icon = tk.PhotoImage(width=1, height=1)
+root.iconphoto(True, root.icon)
+
+root.title("NAIJA TRANSLATION")
+root.geometry("450x400")
+root.resizable(False, False)
+root.configure(bg="white")
+
